@@ -24,7 +24,7 @@ This repository packages two independent results from the December 22, 2026 Mino
 
 Fitting a 2D quadratic WCS to proper-motion-propagated ESA Gaia DR3 stars across each full DECam CCD removed the `6/6` negative residual bias observed under the default InstCal (`2MASS`) headers (`InstCal -> Gaia` median shifts of `(-0.105", -0.069")`, `(-0.105", -0.086")`, and `(-0.036", -0.021")`):
 
-| Exposure (UTC date) | CCD / Filter / Exp | Gaia DR3 inliers (`LOO_1D`) | True `O - C` (`dRA*cos d, dDec`) | DQ Mask (`1..6` defects) | Full-CCD `5,000`-box `0.79"` KFC |
+| Exposure (UTC date) | CCD / Filter / Exp | Gaia DR3 inliers (`LOO_1D`) | True `O - C` (`dRA*cos d, dDec`) | DQ Mask (`1..6` defects) | Full-CCD `5,000`-box `0.79"` Negative Control |
 |---|---|---|---:|---|---|
 | `EXP 744781` (`2018-05-11`) | `N10` / `VR` / `550s` | `76/77` (`0.0563"`) | `(-0.0357", -0.0715")` | `0` defects; **`DQ=7` diff-detect** (`0/108` Gaia stars) | `8/5000` bright+`DQ=7` (`p95 <= 0.00289`) |
 | `EXP 745228` (`2018-05-12`) | `N10` / `VR` / `480s` | `70/71` (`0.0338"`) | `(+0.0132", +0.0518")` | `0` defects; **`DQ=7` diff-detect** (`0/108` Gaia stars) | `2/5000` bright+`DQ=7` (`p95 <= 0.00126`) |
@@ -70,7 +70,7 @@ All three detections sit on blank Legacy Survey DR10 (`g/r/z`) sky, while the tw
 ## Explicit Caveats and Blind Spots
 
 - `2021-03-17 EXP 974288` (`S9`) has `frac_dq7_ccd = 0.0` (no CP diff-detect ran on that CCD), so its background rate is reported strictly as the raw all-CCD `102/5000` (`p95 <= 0.0240`, including static stars and galaxies), not the vacuous `DQ=7` intersection.
-- The local-sky cutout `3x3` SNRs printed on the proof plate (`6.60`, `12.97`, `4.34`) differ slightly from the global-CCD-median `3x3` SNRs used inside the `5,000`-box KFC (`7.25`, `14.04`, `5.86`) so the target and random boxes share one estimator.
+- The local-sky cutout `3x3` SNRs printed on the proof plate (`6.60`, `12.97`, `4.34`) differ slightly from the global-CCD-median `3x3` SNRs used inside the `5,000`-box negative control (`7.25`, `14.04`, `5.86`) so the target and random boxes share one estimator.
 - DECam `VR` magnitudes (`23.83`, `23.65`) are zero-pointed against `PS1 DR2 r`-band stars without a `VR - r` color term (`~0.1-0.2 mag` systematic); `2021 i` (`22.94`) is zero-pointed directly against `PS1 DR2 i`.
 - The `sym_ra` minimum at `-0.5"` (`0.0498"`) reflects the `0.5"` test-grid spacing and orbit correlation vs the `+0.162"` blind LOOO residual.
 - The NOIRLab Data Lab TAP endpoint returned PostgreSQL `too many clients` and CDS VizieR returned 404 during this run; astrometry and photometry queried ESA Gaia DR3 TAP and MAST PS1 DR2 directly.
